@@ -332,6 +332,7 @@ jobs:
             - uses: ./.github/actions/install-linux-dependencies
               with:
                   force-gcc-10: true
+                  extra-packages: ninja-build
             - name: Install Qt
               uses: jurplel/install-qt-action@v4
               with:
@@ -392,7 +393,7 @@ jobs:
               shell: bash
               run: |
                   generator=()
-                  [ "$RUNNER_OS" != macOS ] || generator=(-G Ninja)
+                  [ "$RUNNER_OS" = Windows ] || generator=(-G Ninja)
                   cmake -S . -B "${{ runner.workspace }}/cppbuild" "${generator[@]}" -DSLINT_BUILD_TESTING=ON -DSLINT_BUILD_EXAMPLES=ON -DCMAKE_BUILD_TYPE=Debug -DSLINT_FEATURE_RENDERER_SKIA=ON -DSLINT_FEATURE_BACKEND_QT=ON -DSLINT_FEATURE_EXPERIMENTAL=ON -DSLINT_FEATURE_TESTING=ON -DSLINT_FEATURE_IMAGE_PIXEL_FORMAT_RGB565=ON -DSLINT_FEATURE_IMAGE_PIXEL_FORMAT_GRAY8=ON
                   build_jobs=$(python -c 'import os; print(os.process_cpu_count() or 1, end="")')
                   cmake --build "${{ runner.workspace }}/cppbuild" --config Debug --parallel "$build_jobs"
